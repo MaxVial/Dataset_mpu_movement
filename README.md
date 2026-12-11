@@ -2,37 +2,23 @@
 
 Enregistrements IMU (accéléromètre + gyroscope) d'un MPU6050 relié à un ESP32, échantillonnés à **300 Hz**.
 
-## Classes
+Les classes sont : bruit, cercle, eclair, expe, huit et triangle.
 
-| Classe | Répétitions |
+Les données sont rangées par personne, une branche chacune :
+
+| Branche | Contenu |
 |---|---|
-| bruit | 203 |
-| cercle | 100 |
-| eclair | 100 |
-| expe | 100 |
-| huit | 100 |
-| triangle | 110 |
+| [`data_paco`](../../tree/data_paco) | enregistrements de Paco : 10 séances, 713 répétitions |
+| [`data_romain`](../../tree/data_romain) | données de Romain : 1039 répétitions, réelles et synthétiques |
 
-La classe `bruit` regroupe les passages où aucun geste n'est fait : capteur immobile ou petits mouvements parasites, dans différentes positions.
+Les deux branches ont le même format :
+- `raw/` contient les séances complètes, en CSV avec leur fichier JSON de métadonnées ;
+- `classes/<classe>/` contient une répétition par fichier.
 
-## Organisation
+Les colonnes sont `session_id, segment_id, label, sample_idx, t, ax, ay, az, gx, gy, gz`. Les accélérations sont en g et les vitesses angulaires en °/s.
 
-- `raw/session_<date>_<heure>.csv` contient une séance d'enregistrement complète.
-- `raw/session_<date>_<heure>.json` contient les métadonnées de la séance : fréquence mesurée, mode, statut et liste des répétitions.
-- `classes/<classe>/<session>_segNNN.csv` contient une répétition par fichier, rangée par classe.
+Pour récupérer une branche :
 
-Une répétition dure environ 2 s, soit environ 600 lignes.
-
-## Colonnes
-
-| Colonne | Contenu |
-|---|---|
-| `session_id` | identifiant de la séance |
-| `segment_id` | numéro de la répétition dans la séance |
-| `label` | classe |
-| `sample_idx` | index de l'échantillon dans la répétition |
-| `t` | temps en secondes depuis le début de la séance |
-| `ax`, `ay`, `az` | accélération en g (plage ±2 g) |
-| `gx`, `gy`, `gz` | vitesse angulaire en °/s (plage ±250 °/s), gyroscope calibré au démarrage |
-
-Les valeurs sont brutes, **non normalisées**.
+```
+git clone -b data_paco https://github.com/Pacotiber/Dataset_mpu_movement.git
+```
