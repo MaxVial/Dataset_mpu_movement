@@ -1,24 +1,24 @@
-# Dataset MPU6050 : mouvements
+# Données de Maxime
 
-Enregistrements IMU (accéléromètre + gyroscope) d'un MPU6050 relié à un ESP32, échantillonnés à **300 Hz**.
+Enregistrements IMU d'un MPU6050 relié à une XIAO ESP32-S3, échantillonnés à **100 Hz**.
 
-Les classes sont : bruit, cercle, eclair, expe, huit et triangle.
-
-Les données sont rangées par personne, une branche chacune :
-
-| Branche | Contenu |
+| Classe | Répétitions |
 |---|---|
-| [`data_paco`](../../tree/data_paco) | enregistrements de Paco : 10 séances, 713 répétitions |
-| [`data_romain`](../../tree/data_romain) | données de Romain : 1039 répétitions, réelles et synthétiques |
+| cercle | 200 |
+| eclair | 200 |
+| expe | 200 |
+| huit | 200 |
+| triangle | 200 |
 
-Les deux branches ont le même format :
-- `raw/` contient les séances complètes, en CSV avec leur fichier JSON de métadonnées ;
-- `classes/<classe>/` contient une répétition par fichier.
+## Organisation
 
-Les colonnes sont `session_id, segment_id, label, sample_idx, t, ax, ay, az, gx, gy, gz`. Les accélérations sont en g et les vitesses angulaires en °/s.
+`<classe>/maxime_<classe>_<n>_echantillon.csv` : une répétition par fichier, soit 2 s et 200 lignes.
 
-Pour récupérer une branche :
+Colonnes : `t_ms, ax_g, ay_g, az_g, gx_dps, gy_dps, gz_dps` (`t_ms` en ms depuis le début de la répétition).
 
-```
-git clone -b data_paco https://github.com/Pacotiber/Dataset_mpu_movement.git
-```
+Repère de la baguette : x vers la gauche, y vers le haut, z vers l'avant.
+
+## À savoir
+
+- Les valeurs sont **normalisées par fichier et par axe** : dans chaque fichier, chacun des 6 axes a une moyenne de 0 et une variance de 1.
+- Chaque classe contient de vrais gestes enregistrés et des gestes synthétiques fabriqués à partir de ces vrais gestes.
