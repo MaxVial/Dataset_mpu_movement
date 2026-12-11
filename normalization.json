@@ -1,0 +1,33 @@
+{
+  "methode": "z-score par axe commun à tout le dataset : z = (x - moyenne) / ecart_type",
+  "pretraitement": [
+    "écrêtage à ±2 g et ±250 deg/s",
+    "rotation alignant la moyenne de l'accélération des 10 premières mesures (0,1 s) sur +Z, appliquée à l'accéléromètre et au gyroscope"
+  ],
+  "source": "maxime_echantillons (1000 fichiers)",
+  "unites_avant": {
+    "ax": "g",
+    "ay": "g",
+    "az": "g",
+    "gx": "deg/s",
+    "gy": "deg/s",
+    "gz": "deg/s"
+  },
+  "mean": {
+    "ax": -0.09527820224863501,
+    "ay": 0.13256917441575572,
+    "az": 0.8931782870108308,
+    "gx": 0.6819926606548192,
+    "gy": 3.134614232824176,
+    "gz": -2.06298648120714
+  },
+  "std": {
+    "ax": 0.3343938380710074,
+    "ay": 0.2594939129278679,
+    "az": 0.31515932967192245,
+    "gx": 54.283897285162915,
+    "gy": 38.69345182329039,
+    "gz": 47.39730910940632
+  },
+  "frequence_hz": 100
+}
