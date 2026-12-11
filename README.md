@@ -12,7 +12,7 @@ Enregistrements IMU d'un MPU6050 relié à une XIAO ESP32-S3, échantillonnés �
 
 ## Organisation
 
-`<classe>/maxime_<classe>_<n>_echantillon.csv` : une répétition par fichier, soit 2 s et 200 lignes.
+`<classe>/maxime_<classe>_<n>.csv` : une répétition par fichier, soit 2 s et 200 lignes.
 
 Colonnes : `t_ms, ax_g, ay_g, az_g, gx_dps, gy_dps, gz_dps` (`t_ms` en ms depuis le début de la répétition).
 
